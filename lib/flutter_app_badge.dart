@@ -4,13 +4,14 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Main class to change badge with static method [count].
+/// The number on the app icon.
 class FlutterAppBadge {
-  /// Get channel to invoke platform method
   static const MethodChannel _channel =
-      const MethodChannel('nazarpunk/flutter_app_badge');
+      MethodChannel('nazarpunk/flutter_app_badge');
 
-  /// Update badge count
+  /// Shows [count] on the icon, `0` or less removes the badge.
+  ///
+  /// Does nothing on platforms other than iOS.
   static Future<void> count(int count) {
     if (kIsWeb || !Platform.isIOS) return SynchronousFuture(null);
     if (count < 0) count = 0;

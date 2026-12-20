@@ -1,31 +1,48 @@
 # flutter_app_badge
 
 [![Pub](https://img.shields.io/pub/v/flutter_app_badge.svg)](https://pub.dev/packages/flutter_app_badge)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Flutter-плагин, который ставит число на иконку приложения в iOS. Форк [flutter_app_badger](https://pub.dev/packages/flutter_app_badger): реализации для других платформ убраны в 2.0.0.
-
-Используется в [venus-flutter](https://github.com/DigitalInnovationGroup/venus-flutter), клиенте **Venus Agency**: на иконке показывается общий счётчик непрочитанного (`lib/asset/badge/notifier.dart`), при выходе из аккаунта счётчик сбрасывается.
+Puts a number on the app icon on iOS. One method, no dependencies except Flutter.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nazarpunk/flutter_app_badge/master/assets/ios.png" alt="iOS badge" width="300">
+  <img src="https://raw.githubusercontent.com/DigitalInnovationGroup/flutter_app_badge/master/assets/ios.png" alt="App icon with a badge on iOS" width="450">
 </p>
 
-## API
+## Install
+
+```yaml
+dependencies:
+  flutter_app_badge: ^2.0.2
+```
+
+Swift Package Manager is supported since 2.0.3, which is not on pub.dev yet:
+
+```yaml
+dependencies:
+  flutter_app_badge:
+    git: https://github.com/DigitalInnovationGroup/flutter_app_badge.git
+```
+
+## Use
 
 ```dart
 import 'package:flutter_app_badge/flutter_app_badge.dart';
 
-FlutterAppBadge.count(5); // поставить
-FlutterAppBadge.count(0); // убрать
+FlutterAppBadge.count(5); // show 5
+FlutterAppBadge.count(0); // remove the badge
 ```
 
-На Web, Android и других платформах вызов ничего не делает и ошибки не даёт. Отрицательные значения превращаются в `0`.
+- Negative numbers are treated as `0`.
+- On Android, Web and desktop the call does nothing and does not throw.
 
-## Настройка iOS
+A complete app is in [example](example/lib/main.dart).
 
-Для бейджа нужно разрешение на уведомления. Плагин запрашивает его сам при каждом вызове `count()`.
+## Permission
 
-Включите Remote notifications: в Xcode это Signing & Capabilities → Background Modes. Либо добавьте в `ios/Runner/Info.plist`:
+iOS shows a badge only if the user allows notifications. The plugin asks for the permission on the first call, so make it when the question is expected.
+
+To change the badge from a push while the app is in the background, also turn on **Signing & Capabilities → Background Modes → Remote notifications** in Xcode, or add to `ios/Runner/Info.plist`:
 
 ```xml
 <key>UIBackgroundModes</key>
@@ -34,21 +51,13 @@ FlutterAppBadge.count(0); // убрать
 </array>
 ```
 
-## Устройство
+<details>
+<summary>Where it is in Xcode</summary>
 
-- `lib/flutter_app_badge.dart` — Dart-API, MethodChannel `nazarpunk/flutter_app_badge`.
-- `ios/flutter_app_badge/` — нативная часть на Objective-C: ставит `UIApplication.applicationIconBadgeNumber`. Поддерживаются Swift Package Manager (`Package.swift`) и CocoaPods (`flutter_app_badge.podspec`).
-- `example/` — демо-приложение.
+![Background Modes in Xcode](https://raw.githubusercontent.com/DigitalInnovationGroup/flutter_app_badge/master/assets/ios-remote-notifications.png)
 
-Зависимостей, кроме Flutter, нет.
+</details>
 
-## Подключение
+## Credits
 
-В venus-flutter плагин подключён по относительному пути, поэтому репозиторий должен лежать рядом с проектом:
-
-```yaml
-flutter_app_badge:
-  path: ../flutter_app_badge
-```
-
-Плагин опубликован и на pub.dev: `flutter_app_badge: ^2.0.3`.
+A fork of [flutter_app_badger](https://pub.dev/packages/flutter_app_badger) with only the iOS part left.

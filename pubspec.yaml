@@ -1,7 +1,15 @@
 name: flutter_app_badge
-description: Plugin to update the app badge on the launcher iOS and macOS
+description: Puts a number on the app icon on iOS. Does nothing on other platforms, so it is safe to call everywhere.
 version: 2.0.3
-homepage: https://github.com/nazarpunk/flutter_app_badge
+repository: https://github.com/DigitalInnovationGroup/flutter_app_badge
+topics:
+  - badge
+  - notifications
+  - ios
+
+environment:
+  sdk: ^3.0.6
+  flutter: ">=3.10.6"
 
 dependencies:
   flutter:
@@ -12,7 +20,3 @@ flutter:
     platforms:
       ios:
         pluginClass: FlutterAppBadgePlugin
-
-environment:
-  sdk: ^3.0.6
-  flutter: ">=3.10.6"

@@ -15,3 +15,4 @@
 /example/macos/
 /example/.flutter-plugins
 /example/.flutter-plugins-dependencies
+**/.swiftpm/

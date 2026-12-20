@@ -3,27 +3,8 @@ import 'package:flutter_app_badge/flutter_app_badge.dart';
 
 void main() => runApp(const MyApp());
 
-class MyApp extends StatefulWidget {
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
-  @override
-  MyAppState createState() => MyAppState();
-}
-
-class MyAppState extends State<MyApp> {
-  final _supportedStatus = ValueNotifier<String>('Unknown');
-
-  @override
-  initState() {
-    super.initState();
-    _supportedStatus.addListener(() => setState(() {}));
-  }
-
-  @override
-  dispose() {
-    _supportedStatus.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {

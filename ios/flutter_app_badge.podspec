@@ -3,12 +3,12 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'flutter_app_badge'
-  s.version          = '2.0.0'
-  s.summary          = 'Plugin to update the app badge on the launcher (both for Android, iOS and macOS)'
+  s.version          = '2.0.3'
+  s.summary          = 'Puts a number on the app icon on iOS'
   s.description      = <<-DESC
-  Plugin to update the app badge on the launcher (both for Android, iOS and macOS)
+  Puts a number on the app icon on iOS
                        DESC
-  s.homepage         = 'https://github.com/nazarpunk/flutter_app_badge'
+  s.homepage         = 'https://github.com/DigitalInnovationGroup/flutter_app_badge'
   s.license          = { :file => '../LICENSE' }
   s.author           = 'nazarpunk'
   s.source           = { :path => '.' }
